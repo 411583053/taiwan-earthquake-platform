@@ -124,7 +124,7 @@
       return;
     }
     host.classList.remove("chart-empty");
-    const width = 920, height = 390, left = 82, right = 22, top = 20, bottom = options.rotate ? 114 : 76;
+    const width = 920, height = 390, left = options.left ?? 82, right = 22, top = 20, bottom = options.rotate ? 114 : 76;
     const plotW = width - left - right, plotH = height - top - bottom;
     const maxValue = Math.max(...items.map((item) => item.value));
     const tickStep = Math.max(1, Math.ceil(maxValue / 4));
@@ -172,7 +172,7 @@
       mags.set(start, (mags.get(start) || 0) + 1);
     }
     const magItems = [...mags.entries()].sort((a, b) => a[0] - b[0]).map(([start, value]) => ({ key: start, label: `${start.toFixed(1)}–${(start + 0.5).toFixed(1)}`, value }));
-    drawBars("#chart-magnitude", magItems, { rotate: true, xLabel: "地震規模區間（ML）", aria: "目前篩選下地震規模分布" });
+    drawBars("#chart-magnitude", magItems, { rotate: true, left: 100, xLabel: "地震規模區間（ML）", aria: "目前篩選下地震規模分布" });
 
     const depthEdges = [0, 10, 20, 30, 50, 100, 150, 200, 250, 300, 350];
     const depthCounts = new Map(depthEdges.slice(0, -1).map((edge, i) => [`${edge}-${depthEdges[i + 1]}`, 0]));
